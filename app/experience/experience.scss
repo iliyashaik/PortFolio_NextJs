@@ -90,3 +90,46 @@
   background: var(--tag-bg);
   color: var(--tag-text);
 }
+
+.timeline {
+  max-width: none;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.timeline::before {
+  background: var(--border);
+}
+
+.timeline__item {
+  padding-bottom: 1.5rem;
+}
+
+.timeline__content {
+  padding: 0 0 1.25rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.timeline__content:hover {
+  box-shadow: none;
+}
+
+.timeline__role {
+  font-size: 1rem;
+}
+
+.section__title,
+.section__subtitle {
+  text-align: left;
+}
+
+.section__title {
+  font-size: 1.75rem;
+}
+
+.section__subtitle {
+  font-size: 0.95rem;
+}

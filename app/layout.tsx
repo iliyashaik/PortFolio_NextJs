@@ -4,27 +4,28 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import GenieChatBot from "./components//GenieChatBot";
 import Providers from "./providers";
+import Cursor from "./components/Cursor";
 import "./globals.scss";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-main",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const firaCode = Fira_Code({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-fira-code",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Iliyaz Ahmed — Senior Front-End Engineer",
+    default: "Iliyaz Ahmed — Full-Stack Software Engineer",
     template: "%s — Iliyaz Ahmed",
   },
   description:
-    "Portfolio of Iliyaz Ahmed — Senior Front-End Engineer JavaScript/TypeScript, scalable web applications, and modern UI architecture.",
+    "Portfolio of Iliyaz Ahmed Shaik, a full-stack software engineer with 8+ years building scalable web applications and dependable digital products.",
   icons: {
     icon: "data:image/svg+xml,<svg viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙃</text></svg>",
   },
@@ -35,6 +36,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
     <html lang="en" className={`${inter.variable} ${firaCode.variable}`}>
       <body>
         <Providers>
+          <Cursor />
           <Header />
           {children}
           <Footer />
