@@ -1,81 +1,74 @@
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 0;
+  width: 100%;
+  max-width: 520px;
 }
 
 .project-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition);
+  min-width: 0;
+  padding: 1.4rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  transition: background var(--transition);
 }
 
 .project-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+  background: var(--bg-secondary);
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
 }
 
 .project-card__title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
+  min-width: 0;
+  margin: 0 0 0.65rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.project-card__title a {
+  color: var(--text-primary);
+}
+
+.project-card__title a:hover {
+  color: var(--accent);
 }
 
 .project-card__desc {
+  min-width: 0;
+  max-width: 520px;
+  margin: 0;
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  flex: 1;
-  margin-bottom: 1.25rem;
-}
-
-.project-card__url {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--accent);
-  margin-bottom: 1.25rem;
-  transition: color var(--transition);
-  word-break: break-all;
-}
-
-.project-card__url:hover {
-  color: var(--accent-light);
-  text-decoration: underline;
-}
-
-.project-card__url svg {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  font-size: 0.87rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .project-card__tags {
   display: flex;
-  gap: 0.5rem;
   flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
 }
 
 .project-card__tags span {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  font-size: 0.72rem;
 }
 
-.project-card__tags span::before {
-  content: "#";
-  color: var(--accent);
-}
-
-/* ===== PROJECTS RESPONSIVE ===== */
 @media (max-width: 900px) {
   .projects__grid {
-    grid-template-columns: 1fr;
+    max-width: none;
   }
 }

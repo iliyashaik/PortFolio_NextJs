@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ScrollReveal from "../components/ScrollReveal";
-import { GitHubIcon, FolderIcon, ExternalLinkIcon } from "../components/Icons";
 import "./projects.scss";
 
 export const metadata: Metadata = {
@@ -9,6 +8,13 @@ export const metadata: Metadata = {
 };
 
 const projects = [
+
+  {
+    title: "MSAL-Auth",
+    desc: "A secure authentication flow using Microsoft Authentication Library (MSAL) and Microsoft Entra ID, supporting sign-in, sign-out, and token-based authentication.",
+    tags: ["TypeScript", "MSAL", "Microsoft Entra ID"],
+    url: "https://github.com/iliyashaik/MSAL-Auth",
+  },
   {
     title: "Wells Fargo — Financial Services Platform",
     desc: "Developed responsive web pages for Wells Fargo using PrimeNG and Angular 7. Implemented JWT-based authentication, built various API endpoints, and created transaction pages for a global financial institution serving over 70 million customers.",
@@ -39,6 +45,36 @@ const projects = [
     tags: ["Angular", "TypeScript", "HTML", "CSS"],
     url: "https://www.betterheads.de/sec/en/",
   },
+  {
+    title: "weather_Angular",
+    desc: "An Angular weather application with dynamic animated backgrounds that change based on real-time weather conditions.",
+    tags: ["Angular", "HTML", "Weather API"],
+    url: "https://github.com/iliyashaik/weather_Angular",
+  },
+  {
+    title: "PortFolio_NextJs",
+    desc: "A multilingual developer portfolio built with Next.js, TypeScript, responsive layouts, and interactive portfolio sections.",
+    tags: ["Next.js", "TypeScript", "SCSS"],
+    url: "https://github.com/iliyashaik/PortFolio_NextJs",
+  },
+  {
+    title: "weather-app",
+    desc: "A desktop application for checking weather details based on Indian PIN codes.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    url: "https://github.com/iliyashaik/weather-app",
+  },
+  {
+    title: "search-field",
+    desc: "A JavaScript search-field interface and reusable search interaction implementation.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    url: "https://github.com/iliyashaik/search-field",
+  },
+  {
+    title: "Package-Repo",
+    desc: "A JavaScript package repository for reusable package and dependency experiments.",
+    tags: ["JavaScript", "npm"],
+    url: "https://github.com/iliyashaik/Package-Repo",
+  },
 ];
 
 const ProjectsPage = () => {
@@ -47,17 +83,15 @@ const ProjectsPage = () => {
       <section className="section section--alt page-section" id="projects">
         <div className="container">
           <h2 className="section__title">Projects</h2>
-          <p className="section__subtitle">Some things I&apos;ve built</p>
           <div className="projects__grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
-                <h3 className="project-card__title">{project.title}</h3>
-                <p className="project-card__desc">{project.desc}</p>
-                {/* {project.url && ( // I Don't want to show now
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" className="project-card__url">
-                    <ExternalLinkIcon /> {project.url.replace(/^https?:\/\//, "")}
+                <h3 className="project-card__title">
+                  <a href={project.url} target="_blank" rel="noopener noreferrer">
+                    {project.title} <span aria-hidden="true">↗</span>
                   </a>
-                )} */}
+                </h3>
+                <p className="project-card__desc">{project.desc}</p>
                 <div className="project-card__tags">
                   {project.tags.map((tag) => (
                     <span key={tag}>{tag}</span>

@@ -71,3 +71,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+.skills__categories {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.skill-category {
+  padding: 1.25rem 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.skill-category:hover {
+  border-color: var(--accent);
+}
+
+.skill-card {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}

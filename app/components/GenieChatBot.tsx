@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { SyntheticEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 type ChatMessage = {
@@ -12,7 +11,6 @@ const GenieChatBot = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [isLogoError, setIsLogoError] = useState(false);
     const panelRef = useRef<HTMLElement | null>(null);
     const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
     const [messages, setMessages] = useState<ChatMessage[]>([
@@ -230,20 +228,33 @@ const GenieChatBot = () => {
                 </section>
             )}
 
-            <button ref={toggleButtonRef} onClick={() => setIsOpen((prev) => !prev)}>
-                {isLogoError ? (
-                    'AI'
-                ) : (
-                    <Image
-                        src="/genie.png"
-                        alt="Assistant logo"
-                        width={56}
-                        height={56}
-                        onError={() => setIsLogoError(true)}
-                        style={{ objectFit: 'cover', borderRadius: '50%' }}
-                    />
+            <div className="cat-launcher">
+                {!isOpen && (
+                    <button
+                        type="button"
+                        className="cat-launcher__prompt"
+                        onClick={() => setIsOpen(true)}
+                        aria-label="Try Iliyaz's AI assistant"
+                    >
+                        Try my AI <span aria-hidden="true">→</span>
+                    </button>
                 )}
-            </button>
+                <button
+                    ref={toggleButtonRef}
+                    type="button"
+                    className="cat-launcher__button"
+                    onClick={() => setIsOpen((prev) => !prev)}
+                    aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
+                >
+                    <img
+                        className="cat-launcher__gif"
+                        src="/cat.gif"
+                        alt=""
+                        width="480"
+                        height="480"
+                    />
+                </button>
+            </div>
         </div>
     );
 };

@@ -11,26 +11,70 @@ const resources = {
   de: { translation: de },
 };
 
+const supportedLocales = ['en', 'sv', 'de'] as const;
+
+const getInitialLocale = () => {
+  if (typeof window === 'undefined') return undefined;
+
+  const savedLocale = window.localStorage.getItem('i18nextLng');
+  if (savedLocale) {
+    const normalizedSavedLocale = savedLocale.split('-')[0];
+    if (supportedLocales.includes(normalizedSavedLocale as (typeof supportedLocales)[number])) {
+      return normalizedSavedLocale;
+    }
+  }
+
+  const browserLocales = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+
+  for (const browserLocale of browserLocales) {
+    const normalizedBrowserLocale = browserLocale.split('-')[0];
+    if (supportedLocales.includes(normalizedBrowserLocale as (typeof supportedLocales)[number])) {
+      return normalizedBrowserLocale;
+    }
+  }
+
+  return 'en';
+};
+
+const initialLocale = getInitialLocale();
+
 if (!i18n.isInitialized) {
-  i18n
+  void i18n
     .use(LanguageDetector)
     .use(initReactI18next)
     .init({
       resources,
+      lng: 'en',
       fallbackLng: 'en',
       supportedLngs: ['en', 'sv', 'de'],
+      nonExplicitSupportedLngs: true,
       load: 'languageOnly',
       cleanCode: true,
       interpolation: {
         escapeValue: false,
       },
       detection: {
-        order: ['localStorage', 'cookie', 'navigator', 'htmlTag'],
+        order: ['localStorage', 'navigator', 'htmlTag'],
         caches: ['localStorage'],
         lookupLocalStorage: 'i18nextLng',
-        lookupCookie: 'i18next',
       },
     });
+}
+
+if (typeof document !== 'undefined') {
+  i18n.on('initialized', () => {
+    document.documentElement.lang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
+  });
+
+  i18n.on('languageChanged', (locale) => {
+    document.documentElement.lang = locale.split('-')[0];
+  });
+
+  if (i18n.isInitialized) {
+    document.documentElement.lang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0];
+  }
 }
 
 export default i18n;

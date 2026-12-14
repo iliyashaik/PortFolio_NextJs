@@ -6,13 +6,23 @@ import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { siteConfig } from "../config";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { SocialIcon } from "./Icons";
 import "./header.scss";
+
+const homeLinks = [
+  { href: "#about", key: "about" },
+  { href: "#experience", key: "experience" },
+  { href: "#projects", key: "projects" },
+];
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
   const { t } = useTranslation();
+  const isHome = pathname === "/";
+  const links = isHome ? homeLinks : siteConfig.navLinks;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -20,50 +30,79 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isHome) return;
+
+    const sections = homeLinks
+      .map(({ href }) => document.querySelector(href))
+      .filter((section): section is Element => section !== null);
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSection = entries.find((entry) => entry.isIntersecting);
+      if (visibleSection) setActiveSection(`#${visibleSection.target.id}`);
+    }, { rootMargin: "-20% 0px -65% 0px" });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isHome]);
+
   return (
     <header id="header" className={scrolled ? "scrolled" : ""}>
+      <a className="skip-link" href="#content">Skip to content</a>
       <nav className="nav container">
-        <Link href="/" className="nav__logo">&lt;IA /&gt;</Link>
+        <Link href="/" className="nav__logo" aria-label="Iliyaz Ahmed Shaik home">IA</Link>
+        <div className="nav__profile">
+          <h1>Iliyaz Ahmed Shaik</h1>
+          <p className="nav__profile-role">{t("portfolio.role")}</p>
+          <p className="nav__profile-summary">{t("portfolio.summary")}</p>
+        </div>
         <div className="nav__actions">
           <LanguageSwitcher compact />
+          <ThemeToggle />
           <button
             className={`nav__toggle ${menuOpen ? "active" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
           >
             <span></span><span></span><span></span>
           </button>
         </div>
         <ul className={`nav__menu ${menuOpen ? "open" : ""}`}>
-          {siteConfig.navLinks.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={`nav__link ${pathname === link.href ? "active" : ""}`}
-                onClick={() => setMenuOpen(false)}
+                className={`nav__link ${(isHome ? activeSection === link.href : pathname === link.href) ? "active" : ""}`}
+                onClick={() => {
+                  setMenuOpen(false);
+                  if (isHome) setActiveSection(link.href);
+                }}
               >
                 {t(`nav.${link.key}`)}
               </Link>
-              {link.key === "contact" && (
-                <a
-                  href="/Iliyaz.pdf"
-                  className="nav__pdf-button"
-                  target="_blank"
-                  download
-                  rel="noopener noreferrer"
-                >
-                  Resume
-                </a>
-              )}
             </li>
           ))}
-          <li className="nav__menu-lang">
-            <LanguageSwitcher />
-          </li>
-          <li>
-            <ThemeToggle />
+          <li className="nav__mobile-resume">
+            <a href="/Iliyaz.pdf" className="nav__link" target="_blank" rel="noopener noreferrer">{t("portfolio.resume")} ↗</a>
           </li>
         </ul>
+        <div className="nav__socials-row">
+          <div className="nav__socials" aria-label="Social media">
+            {siteConfig.socials.map((social) => (
+              <a key={social.label} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
+                <SocialIcon icon={social.icon} size={19} />
+              </a>
+            ))}
+          </div>
+          <p className="nav__copyright">© 2026 Iliyaz Ahmed. All rights reserved.</p>
+        </div>
+        <div className="nav__bottom">
+          <a href="/Iliyaz.pdf" className="nav__pdf-button" target="_blank" download rel="noopener noreferrer">{t("portfolio.resumeFull")} <span aria-hidden="true">↗</span></a>
+          <div className="nav__preferences">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
+        </div>
       </nav>
     </header>
   );

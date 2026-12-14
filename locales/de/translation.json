@@ -1,4 +1,19 @@
 {
+  "portfolio": {
+    "role": "Full-Stack-Softwareentwickler",
+    "summary": "Ich entwickle barrierefreie, pixelgenaue Erlebnisse für das Web.",
+    "resume": "Lebenslauf",
+    "resumeFull": "Vollständigen Lebenslauf anzeigen",
+    "viewResume": "Vollständigen Lebenslauf anzeigen",
+    "viewProjects": "Vollständige Projektliste anzeigen",
+    "about": {
+      "heading": "Über mich",
+      "paragraph1": "Hallo, ich bin Iliyaz, ein Full-Stack-Softwareentwickler mit über 8 Jahren Erfahrung beim Aufbau skalierbarer Webanwendungen im JavaScript- und TypeScript-Umfeld.",
+      "paragraph2": "Derzeit arbeite ich bei IKEA IT und entwickle Kapazitätsplanung für operative Personalentscheidungen.",
+      "paragraph3": "Meine Arbeit umfasst Frontend-Architektur, sichere Authentifizierung, datengesteuerte Benutzeroberflächen, automatisiertes Testen, Microfrontends, Cloud-Auslieferung und Observability.",
+      "paragraph4": "Ich übernehme Verantwortung von der Analyse bis zur Produktion und arbeite eng mit Produkt-, Design- und Entwicklungsteams zusammen. Mir sind sichere Authentifizierung, Laufzeitvalidierung, automatisiertes Testen, Observability und Systeme wichtig, die auch bei zunehmender Skalierung wartbar bleiben."
+    }
+  },
   "nav": {
     "about": "Über mich",
     "skills": "Fähigkeiten",

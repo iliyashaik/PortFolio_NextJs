@@ -39,3 +39,28 @@
     text-align: center;
   }
 }
+
+@media (min-width: 1001px) {
+  .footer {
+    width: min(850px, 100%);
+    margin: 0 auto;
+    padding: 1.5rem 2.5rem;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer__inner {
+    max-width: none;
+    padding: 0;
+  }
+
+  .footer__socials {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .footer {
+    margin-left: 0;
+  }
+}

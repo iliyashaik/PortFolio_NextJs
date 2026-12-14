@@ -14,12 +14,16 @@ const LanguageSwitcher = ({ compact }: { compact?: boolean }) => {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const normalizeLocale = (locale?: string) => locale?.split('-')[0] || 'en';
+
   const handleLanguagePick = async (locale: string) => {
-    if (locale === i18n.language) {
+    if (locale === normalizeLocale(i18n.resolvedLanguage || i18n.language)) {
       setOpen(false);
       return;
     }
     await i18n.changeLanguage(locale);
+    window.localStorage.setItem('i18nextLng', locale);
+    document.documentElement.lang = locale;
     setOpen(false);
   };
 
@@ -34,7 +38,8 @@ const LanguageSwitcher = ({ compact }: { compact?: boolean }) => {
     return () => document.removeEventListener('mousedown', onClickOutside);
   }, []);
 
-  const current = languageOptions.find((option) => option.code === i18n.language) || languageOptions[0];
+  const activeLocale = normalizeLocale(i18n.resolvedLanguage || i18n.language);
+  const current = languageOptions.find((option) => option.code === activeLocale) || languageOptions[0];
 
   return (
     <div className={`language-dropdown-wrapper ${compact ? 'language-dropdown--compact' : ''}`} ref={containerRef}>
@@ -56,12 +61,14 @@ const LanguageSwitcher = ({ compact }: { compact?: boolean }) => {
       {open && (
         <ul className="language-dropdown-menu">
           {languageOptions.map((option) => (
-            <li
-              key={option.code}
-              className={`language-dropdown-item ${option.code === current.code ? 'active' : ''}`}
-              onClick={() => handleLanguagePick(option.code)}
-            >
-              {compact ? option.code.toUpperCase() : `${option.flag} ${option.label}`}
+            <li key={option.code}>
+              <button
+                type="button"
+                className={`language-dropdown-item ${option.code === current.code ? 'active' : ''}`}
+                onClick={() => handleLanguagePick(option.code)}
+              >
+                {compact ? option.code.toUpperCase() : `${option.flag} ${option.label}`}
+              </button>
             </li>
           ))}
         </ul>

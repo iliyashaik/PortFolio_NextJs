@@ -73,3 +73,36 @@
     grid-template-columns: 1fr;
   }
 }
+
+.about__grid {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.about__stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card {
+  padding: 1rem 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  text-align: left;
+}
+
+.stat-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.stat-card__number {
+  font-size: 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .about__stats {
+    grid-template-columns: 1fr;
+  }
+}
