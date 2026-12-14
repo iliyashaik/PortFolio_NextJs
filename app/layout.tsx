@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s — Iliyaz Ahmed",
   },
   description:
-    "Portfolio of Iliyaz Ahmed Shaik, a full-stack software engineer with 8+ years building scalable web applications and dependable digital products.",
+    "Portfolio of Iliyaz Ahmed Shaik, a full-stack software engineer with 7+ years building scalable web applications and dependable digital products.",
   icons: {
     icon: "data:image/svg+xml,<svg viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙃</text></svg>",
   },

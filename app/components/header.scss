@@ -371,6 +371,39 @@
     line-height: 1.7;
   }
 
+  .nav__typing {
+    min-height: 1.7em;
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  .nav__typing-prefix {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .nav__typing-text {
+    color: var(--text-primary);
+  }
+
+  .nav__typing-cursor {
+    width: 1px;
+    height: 1em;
+    display: inline-block;
+    margin-left: 3px;
+    background: var(--accent);
+    vertical-align: -0.12em;
+    animation: nav-cursor-blink 1s steps(1) infinite;
+  }
+
+  @keyframes nav-cursor-blink {
+    50% { opacity: 0; }
+  }
+
   .nav__menu {
     width: 100%;
     align-items: flex-start;

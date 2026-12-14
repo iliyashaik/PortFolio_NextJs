@@ -11,7 +11,7 @@ const LegacyHome = () => {
       <section className="home-intro" aria-labelledby="home-title">
         <p className="home-eyebrow">FULL-STACK SOFTWARE ENGINEER</p>
         <h1 className="home-intro__name" id="home-title">Iliyaz Ahmed Shaik</h1>
-        <p className="home-intro__role">8+ years building accessible, dependable web products in Helsingborg, Sweden.</p>
+        <p className="home-intro__role">7+ years building accessible, dependable web products in Helsingborg, Sweden.</p>
       </section>
 
       <section className="home-about" id="about" aria-labelledby="about-title">
@@ -21,7 +21,7 @@ const LegacyHome = () => {
         </h2>
         <div className="home-hero__description">
           <p>
-            Hi, I&apos;m Iliyaz, a full-stack software engineer with 8+ years of experience building scalable web applications with React, Angular, TypeScript, Node.js, and Express.
+            Hi, I&apos;m Iliyaz, a full-stack software engineer with 7+ years of experience building scalable web applications with React, Angular, TypeScript, Node.js, and Express.
           </p>
           <p>
             I currently work at IKEA IT, where I develop workforce-planning experiences. My work spans frontend architecture, secure application flows, data-rich interfaces, testing, and production delivery.

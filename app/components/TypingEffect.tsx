@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 
+const phrases = [
+  "scalable web apps.",
+  "AI-driven solutions.",
+  "cloud-native systems.",
+  "accessible interfaces.",
+  "secure REST APIs.",
+];
+
 const TypingEffect = () => {
-  const phrases = [
-    "scalable web apps.",
-    "AI-driven solutions.",
-    "cloud-native systems.",
-    "beautiful interfaces.",
-    "REST APIs.",
-    "full-stack magic.",
-  ];
 
   const [text, setText] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -23,14 +23,13 @@ const TypingEffect = () => {
 
     if (!isDeleting && charIndex === current.length) {
       delay = 2000;
-      setTimeout(() => setIsDeleting(true), delay);
-      return;
+      const timeout = setTimeout(() => setIsDeleting(true), delay);
+      return () => clearTimeout(timeout);
     }
 
     if (isDeleting && charIndex === 0) {
       setIsDeleting(false);
       setPhraseIndex((prev) => (prev + 1) % phrases.length);
-      delay = 400;
       return;
     }
 
@@ -47,6 +46,12 @@ const TypingEffect = () => {
     return () => clearTimeout(timeout);
   }, [charIndex, isDeleting, phraseIndex, phrases]);
 
-  return <span className="hero__title-typed">{text}</span>;
+  return (
+    <span className="nav__typing" aria-live="polite">
+      <span className="nav__typing-prefix">I build</span>{" "}
+      <span className="nav__typing-text">{text}</span>
+      <span className="nav__typing-cursor" aria-hidden="true" />
+    </span>
+  );
 }
 export default TypingEffect;

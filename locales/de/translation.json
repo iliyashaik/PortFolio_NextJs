@@ -2,6 +2,7 @@
   "portfolio": {
     "role": "Full-Stack-Softwareentwickler",
     "summary": "Ich entwickle barrierefreie, pixelgenaue Erlebnisse für das Web.",
+    "subSummary": "Senior Front-End- & Full-Stack-Ingenieur mit Spezialisierung auf React, TypeScript, Node.js, Cloud-native Anwendungen und KI-gestützte Lösungen.",
     "resume": "Lebenslauf",
     "resumeFull": "Vollständigen Lebenslauf anzeigen",
     "viewResume": "Vollständigen Lebenslauf anzeigen",
