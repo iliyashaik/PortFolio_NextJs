@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { siteConfig } from "../config";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { SocialIcon } from "./Icons";
+import TypingEffect from "./TypingEffect";
 import "./header.scss";
 
 const homeLinks = [
@@ -51,9 +52,9 @@ const Header = () => {
       <nav className="nav container">
         <Link href="/" className="nav__logo" aria-label="Iliyaz Ahmed Shaik home">IA</Link>
         <div className="nav__profile">
-          <h1>Iliyaz Ahmed Shaik</h1>
+          <h1>Iliyaz Ahmed</h1>
           <p className="nav__profile-role">{t("portfolio.role")}</p>
-          <p className="nav__profile-summary">{t("portfolio.summary")}</p>
+          <TypingEffect />
         </div>
         <div className="nav__actions">
           <LanguageSwitcher compact />
