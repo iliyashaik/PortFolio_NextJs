@@ -72,6 +72,18 @@ app/
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Atlassian MCP
+
+The workspace includes an Atlassian MCP server configuration for VS Code in `.vscode/mcp.json`. Install `uv` so `uvx` is available, then create a `.env.local` file in the project root with your Jira Cloud credentials:
+
+```dotenv
+JIRA_URL=https://iliyashaik.atlassian.net/
+JIRA_USERNAME=your-atlassian-account-email
+JIRA_API_TOKEN=your-jira-api-token
+```
+
+`.env.local` is ignored by Git. Start the `atlassian` server from VS Code's MCP tools view; the server loads these variables from that file.
+
 ## Usage
 
 - Navigate through the different sections using the header menu

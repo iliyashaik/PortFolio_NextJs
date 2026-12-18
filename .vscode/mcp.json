@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "atlassian": {
+        "type": "stdio",
+        "command": "${userHome}/.local/bin/uvx",
+        "args": [
+          "mcp-atlassian",
+          "--env-file",
+          "${workspaceFolder}/.env.local"
+        ]
+    }
+    }
+  }
