@@ -51,6 +51,37 @@ jobs:
 
                   echo "Added the pull request link to ${key}."
 
+            - name: Move the Jira ticket to In Progress
+              if: steps.link-jira.outputs.jira_url != '' && github.event.action != 'closed'
+              env:
+                  JIRA_URL: ${{ steps.link-jira.outputs.jira_url }}
+              run: |
+                  key=${JIRA_URL##*/}
+                  current_status=$(curl --fail-with-body -sS \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}?fields=status" |
+                      jq -r '.fields.status.name')
+
+                  if [ "$current_status" = "In Progress" ]; then
+                      echo "${key} is already In Progress."
+                      exit 0
+                  fi
+
+                  transition_id=$(curl --fail-with-body -sS \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}/transitions" |
+                      jq -r '.transitions[] | select(.to.name == "In Progress") | .id' | head -n1)
+
+                  test -n "$transition_id" || { echo "No In Progress transition for ${key}"; exit 1; }
+
+                  curl --fail-with-body -sS -o /dev/null -X POST \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      -H 'Content-Type: application/json' \
+                      --data "$(jq -n --arg id "$transition_id" '{ transition: { id: $id } }')" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}/transitions"
+
+                  echo "Moved ${key} to In Progress."
+
             - name: Add the Jira ticket link to the pull request description
               if: steps.link-jira.outputs.jira_url != '' && github.event.action != 'closed'
               env:
