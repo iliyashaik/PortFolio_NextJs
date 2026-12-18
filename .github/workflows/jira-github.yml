@@ -1,0 +1,95 @@
+name: 'Link PR to Jira ticket'
+on:
+    pull_request:
+        types: [opened, ready_for_review, closed]
+
+permissions:
+    contents: read
+    pull-requests: write
+
+jobs:
+    link-jira-ticket:
+        name: 'Comment PR link on Jira ticket'
+        runs-on: ubuntu-latest
+        if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        env:
+            JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+            JIRA_USERNAME: ${{ secrets.JIRA_USERNAME }}
+            JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+            JIRA_PROJECT_KEY: 'PORT'
+            PR_URL: ${{ github.event.pull_request.html_url }}
+            PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        steps:
+            - name: Find the Jira ticket and comment the PR link
+              id: link-jira
+              run: |
+                  key=$(echo "$PR_BRANCH" | grep -oiwE "${JIRA_PROJECT_KEY}-[0-9]+" | head -n1 | tr '[:lower:]' '[:upper:]' || true)
+                  if [ -z "$key" ]; then
+                      echo "No ${JIRA_PROJECT_KEY}-<number> in the branch name, nothing to do."
+                      exit 0
+                  fi
+
+                  echo "jira_url=${JIRA_BASE_URL%/}/browse/${key}" >> "$GITHUB_OUTPUT"
+
+                  if [ "${{ github.event.action }}" = "closed" ]; then
+                      exit 0
+                  fi
+
+                  payload=$(jq -n --arg pr "$PR_URL" '{ body: ("Pull request: " + $pr) }')
+
+                  # Jira Cloud: account email and API token using Basic authentication
+                  status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      -H 'Content-Type: application/json' \
+                      --data "$payload" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}/comment")
+
+                  if [ "$status" != "201" ]; then
+                      echo "Adding the comment on ${key} failed with HTTP $status"
+                      exit 1
+                  fi
+
+                  echo "Added the pull request link to ${key}."
+
+            - name: Add the Jira ticket link to the pull request description
+              if: steps.link-jira.outputs.jira_url != '' && github.event.action != 'closed'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  JIRA_URL: ${{ steps.link-jira.outputs.jira_url }}
+              run: |
+                  body=$(gh pr view "$PR_URL" --json body --jq '.body // ""')
+                  body="${body}"$'\n\n'"${JIRA_URL}"
+
+                  gh pr edit "$PR_URL" --body "$body"
+                  echo "Added the jira ticket link to pull request description"
+
+            - name: Update Jira ticket to Done
+              if: github.event.pull_request.merged == true
+              env:
+                  JIRA_URL: ${{ steps.link-jira.outputs.jira_url }}
+              run: |
+                  key=${JIRA_URL##*/}
+                  current_status=$(curl --fail-with-body -sS \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}?fields=status" |
+                      jq -r '.fields.status.name')
+
+                  if [ "$current_status" = "Done" ]; then
+                      echo "${key} is already Done."
+                      exit 0
+                  fi
+
+                  transition_id=$(curl -sS \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}/transitions" |
+                      jq -r '.transitions[] | select(.to.name == "Done") | .id' | head -n1)
+
+                  test -n "$transition_id" || { echo "No Done transition for ${key}"; exit 1; }
+
+                  curl --fail-with-body -sS -o /dev/null -X POST \
+                      --user "${JIRA_USERNAME}:${JIRA_API_TOKEN}" \
+                      -H 'Content-Type: application/json' \
+                      --data "$(jq -n --arg id "$transition_id" '{ transition: { id: $id } }')" \
+                      "${JIRA_BASE_URL%/}/rest/api/2/issue/${key}/transitions"
+
+                  echo "Moved ${key} to Done."
