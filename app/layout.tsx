@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import GenieChatBot from "./components//GenieChatBot";
 import Providers from "./providers";
 import Cursor from "./components/Cursor";
+import VisitTracker from "./VisitTracker";
 import "./globals.scss";
 
 const inter = Inter({
@@ -41,6 +42,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           {children}
           <Footer />
           <GenieChatBot />
+          <VisitTracker />
         </Providers>
       </body>
     </html>

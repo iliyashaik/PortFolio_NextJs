@@ -3,10 +3,8 @@
 import { useEffect } from "react";
 
 type VisitorLocation = {
-    ip?: string;
     country?: string;
     region?: string;
-    city?: string;
 };
 
 const VisitTracker = () => {
@@ -20,7 +18,7 @@ const VisitTracker = () => {
             let location: VisitorLocation = {};
 
             try {
-                const locationResponse = await fetch("/api/visitor-info");
+                const locationResponse = await fetch("/visitor-info");
                 if (locationResponse.ok) {
                     location = await locationResponse.json();
                 }
@@ -28,26 +26,16 @@ const VisitTracker = () => {
                 console.error('Failed to fetch visitor location', error);
             }
 
-            const ip = location.ip || 'Unavailable';
-            const userAgent = navigator.userAgent || 'unknown';
-            const referrer = document.referrer || 'direct';
-            const language = navigator.language || 'unknown';
-            const path = `${window.location.pathname}${window.location.search}`;
             const at = new Date().toISOString();
             const country = location.country || 'Unavailable';
             const region = location.region || 'Unavailable';
-            const city = location.city || 'Unavailable';
 
             const text = [
                 'A new visitor landed on your site.',
                 '',
                 `Time: ${at}`,
-                `Path: ${path}`,
-                `Referrer: ${referrer}`,
-                `IP: ${ip}`,
-                `Country/Region/City: ${country}/${region}/${city}`,
-                `Language: ${language}`,
-                `User-Agent: ${userAgent}`,
+                `Country: ${country}`,
+                `Region: ${region}`,
             ].join('\n');
 
             fetch("https://api.web3forms.com/submit", {
