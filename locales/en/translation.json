@@ -12,7 +12,7 @@
       "paragraph1": "Hi, I'm Iliyaz, a full-stack software engineer with 7+ years of experience building scalable web applications across JavaScript and TypeScript.",
       "paragraph2": "I currently work at IKEA IT, developing workforce capacity-planning experiences for operational decision-making.",
       "paragraph3": "My work spans frontend architecture, secure authentication, data-rich interfaces, automated testing, microfrontends, cloud delivery, and observability.",
-      "paragraph4": "I take ownership of work from discovery through production, partnering closely with product, design, and engineering teams. I care about secure authentication, runtime validation, automated testing, observability, and building systems that remain maintainable as they scale."
+      "paragraph4": "I take ownership of work from discovery through production, partnering closely with product, design, and engineering teams. I care about secure authentication, runtime validation, automated testing, observability, and building systems that remain maintainable as they scale. I also use AI-assisted automation to streamline delivery by connecting Jira issues with GitHub pull requests, keeping ticket statuses in sync, and automatically transitioning issues to Done when their associated pull requests are merged."
     }
   },
   "nav": {

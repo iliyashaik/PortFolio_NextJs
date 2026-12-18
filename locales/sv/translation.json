@@ -12,7 +12,7 @@
       "paragraph1": "Hej, jag är Iliyaz, en fullstack-softwareingenjör med över 8 års erfarenhet av att bygga skalbara webbapplikationer i JavaScript- och TypeScript-ekosystemen.",
       "paragraph2": "Jag arbetar för närvarande på IKEA IT och utvecklar kapacitetsplanering för personalbaserade beslutsprocesser.",
       "paragraph3": "Mitt arbete omfattar frontendarkitektur, säker autentisering, datadrivna gränssnitt, automatiserad testning, mikrofrontendarkitektur, molnleverans och observability.",
-      "paragraph4": "Jag tar ansvar från behovsanalys till produktion och samarbetar nära produkt-, design- och utvecklingsteam. Jag värdesätter säker autentisering, validering vid körning, automatiserad testning, observability och system som förblir underhållbara när de växer."
+      "paragraph4": "Jag tar ansvar från behovsanalys till produktion och samarbetar nära produkt-, design- och utvecklingsteam. Jag värdesätter säker autentisering, validering vid körning, automatiserad testning, observability och system som förblir underhållbara när de växer. Jag använder också AI-assisterad automatisering för att effektivisera leveransen genom att koppla Jira-ärenden till GitHub-pullförfrågningar, hålla ärendestatusar synkroniserade och automatiskt flytta ärenden till Klar när tillhörande pullförfrågningar har slagits samman."
     }
   },
   "nav": {
