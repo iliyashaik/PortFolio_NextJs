@@ -29,6 +29,9 @@ const LegacyHome = () => {
           <p>
             I care about making complex systems easier to understand, keeping interfaces accessible, and building software teams can evolve with confidence.
           </p>
+          <p>
+            I leverage AI-assisted automation to streamline delivery connecting Jira issues with GitHub pull requests, keeping ticket statuses in sync, and automatically transitioning issues to Done when their associated pull requests are merged.
+          </p>
         </div>
       </section>
 
